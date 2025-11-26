@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contatos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        .container { max-width: 1200px; margin-top: 50px; margin-bottom: 50px; }
+        
+        .contato-card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px; 
+        }
+
+        footer {
+            background-color: white; 
+            color: #343a40;
+            width: 100%;
+            text-align: center; 
+            padding-top: 5px;
+            padding-bottom: 5px;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;   
+            left: 0;     
+            z-index: 1030;
+            border-top: 1px solid #ccc; 
+        }
+
+        body {
+            padding-bottom: 20px; 
+        }
+    </style>
+</head>
+<body onload="listarContatos()">
+
+    <div class="container">
+        <a href="index.html#contato" class="btn btn-secondary mb-4">Voltar</a>
+        <h1 class="mb-4 text-dark">Contatos Natação & Performance</h1>
+
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+            <h3>Lista de Mensagens</h3>
+            <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#enviarMensagemModal">
+                 Enviar Nova Mensagem
+            </button>
+        </div>
+        
+        <div id="tabela-contatos" class="row g-3">
+            </div>
+
+    </div>
+
+    <div class="modal fade" id="enviarMensagemModal" tabindex="-1" aria-labelledby="enviarMensagemModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="enviarMensagemModalLabel">Enviar Nova Mensagem</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Preencha os dados para enviar uma mensagem.</p>
+                    <form id="contatoForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="contato-nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="contato-nome" name="nome" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="contato-email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="contato-email" name="email" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="contato-mensagem" class="form-label">Mensagem</label>
+                            <textarea class="form-control" id="contato-mensagem" name="mensagem" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-dark" onclick="inserirContato()">Salvar Mensagem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container py-3">
+            <div>Fernando Sachet</div>
+            <div>© Natação & Performance — Todos os direitos reservados</div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script>
+        let enviarMensagemModal;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalElement = document.getElementById('enviarMensagemModal');
+            enviarMensagemModal = new bootstrap.Modal(modalElement); 
+        });
+
+        async function inserirContato() {
+            let nome = document.getElementById('contato-nome').value;
+            let email = document.getElementById('contato-email').value;
+            let mensagem = document.getElementById('contato-mensagem').value;
+
+            if (!nome || !email || !mensagem) { 
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            let url = `./back-php/inserir_contatos.php?nome=${encodeURIComponent(nome)}&email=${encodeURIComponent(email)}&mensagem=${encodeURIComponent(mensagem)}`;
+            
+            await fetch(url);
+            
+            alert('Mensagem enviada com sucesso!');
+            document.getElementById('contatoForm').reset();
+            enviarMensagemModal.hide();
+            
+            listarContatos();
+        }
+
+        async function listarContatos() {
+            let url = './back-php/listar_contatos.php';
+            let resposta = await fetch(url);
+            let dados = await resposta.json();
+            
+            let tagPai = document.getElementById('tabela-contatos');
+            let linhas = '';
+
+            if (dados && dados.length > 0) {
+                for (let item of dados) {
+                    linhas += `
+                        <div class="col-md-12">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-4 col-12 mb-3 mb-md-0 border-end">
+                                            <div class="contato-card-info">
+                                                <h5 class="mb-0 text-dark">${item.nome}</h5>
+                                                <small class="text-primary">${item.email}</small>
+                                                <small class="text-muted">Data: ${item.data_formatada}</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-8 col-12 d-flex justify-content-between align-items-start">
+                                            <p class="card-text mb-0 me-3 text-break">
+                                                "${item.mensagem.substring(0, 150) + (item.mensagem.length > 150 ? '...' : '')}"
+                                            </p>
+                                            <button type="button" 
+                                                    class="btn btn-danger btn-sm flex-shrink-0" 
+                                                    title="Excluir Mensagem"
+                                                    onclick="excluirContato(${item.id})">
+                                                Excluir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            } else {
+                linhas = `
+                    <div class="col-12">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h4>Sem Mensagens</h4>
+                            <p class="mb-0">Não foi encontrada nenhuma mensagem de contato.</p>
+                        </div>
+                    </div>`;
+            }
+
+            tagPai.innerHTML = linhas;
+        } 
+        
+        async function excluirContato(id) {
+            if (confirm('Atenção: Deseja realmente excluir esta mensagem?')) {
+                let url = `./back-php/excluir_contatos.php?id=${id}`;
+                await fetch(url);
+                alert('Mensagem excluída!');
+                listarContatos();
+            }
+        }
+    </script>
+</body>
+</html>

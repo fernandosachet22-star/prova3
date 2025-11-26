@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FPS Natação & Performance</title>
+  <meta name="description" content="Aulas de natação para crianças, jovens e adultos em Chapecó —  Natação & Performance" />
+  <style>
+    :root{
+      --primary: #003366;
+      --secondary: #1ad1c2;
+      --bg: #f7f9fb;
+      --text: #17202a;
+      --muted: #5b6b75;
+      --max-width: 1100px;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,var(--bg),#ffffff); color:var(--text); -webkit-font-smoothing:antialiased}
+    .container{max-width:var(--max-width); margin:0 auto; padding:28px}
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:20px}
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{width:68px; height:68px; border-radius:10px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:20px}
+    .site-title{line-height:1}
+    .site-title h1{margin:0; font-size:18px}
+    .site-title p{margin:0; font-size:12px; color:var(--muted)}
+    nav a{margin-left:16px; text-decoration:none; color:var(--primary); font-weight:600}
+
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:28px}
+    .hero-card{background:var(--glass); border-radius:var(--radius); padding:28px; box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+    .hero h2{color:var(--primary); margin:0 0 12px 0}
+    .hero p{color:var(--muted); margin:0 0 18px 0}
+    .cta{display:inline-block; background:var(--primary); color:#fff; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700}
+
+    .hero-image{border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+    .hero-image img{width:100%; height:100%; object-fit:cover; display:block}
+
+    section{margin-top:34px}
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .card{background:#fff; border-radius:12px; padding:20px; box-shadow:0 6px 18px rgba(8,15,20,0.04)}
+    .card h3{margin-top:0; color:var(--primary)}
+    .muted{color:var(--muted)}
+
+    .pro-list{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .pro{padding:14px; text-align:center}
+    .pro img{
+      width: 100%;
+      height: 180px;
+      object-fit: contain; 
+      object-position: center;
+      border-radius: 10px;
+    }
+    .pro h4{margin:10px 0 6px}
+    .pro p{font-size:14px; color:var(--muted); margin:0}
+
+    .card.pro img {
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 10px;
+    }
+
+    .contact{display:flex; gap:18px; align-items:flex-start}
+    .contact .info{flex:1}
+    .contact .map{width:360px; min-height:220px; border-radius:10px; background:#e9f3ff; display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700}
+
+    footer{margin-top:40px; padding:20px 0; text-align:center; color:var(--muted); font-size:14px}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .pro-list{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .contact{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">N&P</div>
+        <div class="site-title">
+          <h1> Natação & Performance</h1>
+          <p>Mergulhe no seu melhor desempenho</p>
+        </div>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#profissionais">Profissionais</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#blog">Blog</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-card">
+          <h2>Aulas de natação em Chapecó</h2>
+          <p class="muted">Aulas para todas as idades, com metodologia moderna, foco em técnica, segurança e desenvolvimento do condicionamento físico.</p>
+          <ul>
+            <li>Turmas: Bebês, Crianças, Adolescentes, Adultos e Reabilitação</li>
+            <li>Metodologia baseada em adaptação ao meio líquido e desenvolvimento motor</li>
+            <li>Ambiente seguro e instrutores certificados</li>
+          </ul>
+          <a class="cta" href="#contato">Agende sua aula experimental</a>
+        </div>
+        <div class="hero-image">
+          <img src="primeira parte.jpg" alt="Aulas de natação em piscina com instrutor e alunos">
+        </div>
+      </div>
+
+      <section id="sobre">
+        <div class="grid">
+          <div class="card">
+            <h3>Quem somos</h3>
+            <p> Natação & Performance nasceu em 2015 com o objetivo de oferecer aulas de natação para crianças, jovens e adultos, aliando técnica, disciplina e diversão. Criada por um ex-atleta apaixonado pelo esporte aquático, a empresa surgiu da vontade de transmitir a importância da natação não apenas como prática esportiva, mas também como uma ferramenta essencial para a saúde, o bem-estar e a segurança.</p>
+            <p>Ao longo dos anos, a Natação cresceu e se consolidou como referência em Chapecó, atendendo alunos de todas as idades e níveis. A metodologia utilizada é moderna, baseada em princípios de adaptação ao meio líquido, desenvolvimento motor e progressão técnica individualizada.</p>
+          </div>
+
+          <div class="card">
+            <h3>Missão, Visão e Valores</h3>
+            <h4>Missão</h4>
+            <p class="muted">Proporcionar ensino de natação de excelência que promova segurança, saúde e desenvolvimento do potencial aquático de cada aluno.</p>
+            <h4>Visão</h4>
+            <p class="muted">Ser referência em ensino aquático na região, reconhecida pela qualidade técnica, inovação pedagógica e resultados na formação de nadadores e cidadãos seguros na água.</p>
+            <h4>Valores</h4>
+            <p class="muted">Segurança, respeito, comprometimento, evolução contínua, inclusão e ética profissional.</p>
+          </div>
+        </div>
+      </section>
+      <section id="servicos">
+        <h3>Serviços</h3>
+        <p class="muted">Oferecemos aulas de natação adaptadas para diferentes idades e objetivos, desde a iniciação infantil até a reabilitação aquática, sempre com foco em segurança, técnica e qualidade pedagógica. Nossos serviços buscam atender tanto quem procura condicionamento físico quanto quem precisa de cuidados especiais de saúde e reabilitação.</p>
+        <div class="grid" style="margin-top:12px">
+          <div class="card">
+            <h4>Aulas para bebês</h4>
+            <p class="muted">Programa de estimulação aquática para bebês com foco em familiarização com a água, segurança e vínculo com os responsáveis.</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/HWHpTlu82TM?si=RBdpCsIx6zNg6Stu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="card">
+            <h4>Aulas infantis e juvenis</h4>
+            <p class="muted">Turmas por níveis, trabalhando técnica, respiração e condicionamento motor com atividades lúdicas.</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/M7yzep_KMkU?si=6L_tpBghtScis-s-" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="card">
+            <h4>Reabilitação aquática</h4>
+            <p class="muted">Atendimento individualizado para reabilitação e fortalecimento com acompanhamento profissional.</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/bxV_avm8pJ0?si=q2AXbvwQuat84gJj" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="profissionais">
+        <h3>Profissionais</h3>
+        <p class="muted">Nossa equipe é composta por profissionais qualificados, com formação em educação física, experiência em natação competitiva e recreativa, além de reciclagem constante em técnicas pedagógicas aquáticas e primeiros socorros.</p>
+        <div class="pro-list" style="margin-top:20px">
+          <div class="card pro">
+            <img src="professora.png" alt="Instrutor de natação"/>
+            <h4>Mariana Silva</h4>
+            <p class="muted">Instrutora sênior com experiência em ensino infantil e adaptação aquática. Certificada em pedagogia do esporte.</p>
+          </div>
+          <div class="card pro">
+            <img src="professor.png" alt="Instrutor de natação"/>
+            <h4>Ricardo Alves</h4>
+            <p class="muted">Fisioterapeuta especialista em reabilitação aquática e prescrição de exercícios terapêuticos.</p>
+          </div>
+        </div>
+      </section>
+
+    <section id="clientes">
+        <h3>Clientes</h3>
+    
+        <p class="muted">Ao longo dos anos, atendemos famílias, atletas amadores e pessoas em reabilitação física, sempre
+            com dedicação e profissionalismo. Acesse abaixo alguns depoimentos de nossos clientes.</p>
+    
+        <div style="margin: 20px 0;">
+            <h4>Clientes Natação & Performance</h4>
+            <a href="clientes.html" class="cta" style="background: var(--primary);">
+                Acessar Depoimentos
+            </a>
+        </div>
+    
+        <div class="grid" style="margin-top:12px" id="depoimentos-lista">
+        </div>
+    </section>
+
+      <section id="blog">
+        <h3>Blog</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>A importância da natação na infância</h4>
+            <p class="muted">A natação contribui para o desenvolvimento motor, coordenação e segurança das crianças, além de estimular a socialização e a autoconfiança.</p>
+            <p><strong>Autor:</strong> Mariana Silva — 10/08/2023 14:30</p>
+            <a href="https://www.cbda.org.br/" target="_blank">Fonte: CBDA</a>
+          </div>
+          <div class="card">
+            <h4>Reabilitação aquática: benefícios comprovados</h4>
+            <p class="muted">A prática da fisioterapia em meio aquático tem mostrado resultados positivos na recuperação de lesões, aumento da mobilidade e fortalecimento muscular.</p>
+            <p><strong>Autor:</strong> Ricardo Alves — 02/09/2023 09:45</p>
+            <a href="https://www.scielo.br/" target="_blank">Fonte: SciELO</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <h3>Contato</h3>
+        <div class="contact" style="margin-top:12px">
+          <div class="info card">
+            <p><strong>Razão Social:</strong>  Natação & Performance ME</p>
+            <p><strong>Nome Fantasia:</strong> Natação & Performance</p>
+            <p><strong>Endereço:</strong> Rua das Águas Claras, 123 - Bairro Centro - Chapecó/SC - CEP: 88000-000</p>
+            <p><strong>Telefone/WhatsApp:</strong> (48) 998396224</p>
+            <p><strong>Email:</strong> contato@natacao.com.br</p>
+          </div>
+
+          <div class="info card" style="flex: 1;"> 
+                <h4>Contatos Natação & Performance</h4>
+                <p class="muted">Acesse a página caso deseja inserir, listar e excluir as mensagens de contato.</p>
+                
+                <a href="contato.html" class="cta" style="background: var(--primary);">
+                    Acessar Contatos
+                </a>
+            </div>
+         
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+        <div>Fernando Sachet</div>
+      <div>© <span id="ano"></span>  Natação & Performance — Todos os direitos reservados</div>
+    </footer>
+  </div>
+  <script>

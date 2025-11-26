@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        .container { max-width: 1200px; margin-top: 50px; margin-bottom: 50px; }
+
+        .depo-img { 
+            width: 60px;
+            height: 60px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 2px solid #007bff; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .depo-card-info {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+        footer {
+            background-color: white; 
+            color: #343a40;
+            width: 100%;
+            text-align: center; 
+            padding-top: 5px;
+            padding-bottom: 5px;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;   
+            left: 0;     
+            z-index: 1030;
+            border-top: 1px solid #ccc; 
+        }
+        body {
+            padding-bottom: 20px; 
+        }
+    </style>
+</head>
+<body onload="listarClientes()">
+
+    <div class="container">
+        <a href="index.html#clientes" class="btn btn-secondary mb-4">Voltar</a>
+        <h1 class="mb-4 text-dark">Clientes Natação & Performance</h1>
+
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+            <h3>Lista Depoimentos</h3>
+            <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#adicionarDepoimentoModal">
+                Adicionar Depoimento
+            </button>
+        </div>
+        
+        <div id="tabela-clientes" class="row g-4">
+            </div>
+        
+    </div>
+
+    <div class="modal fade" id="adicionarDepoimentoModal" tabindex="-1" aria-labelledby="adicionarDepoimentoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adicionarDepoimentoModalLabel">Adicionar Novo Depoimento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Preencha os dados para adicionar um novo depoimento.</p>
+                    <form id="clienteForm" class="row g-3">
+                        <div class="col-md-6"> 
+                            <label for="cliente-nome" class="form-label">Nome Cliente</label>
+                            <input type="text" class="form-control" id="cliente-nome" name="nome" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cliente-imagem" class="form-label">Imagem</label>
+                            <input type="text" class="form-control" id="cliente-imagem" name="imagem" placeholder="https://exemplo.com/imagem.jpg">
+                        </div>
+                        <div class="col-md-12">
+                            <label for="cliente-depoimento" class="form-label">Depoimento</label>
+                            <textarea class="form-control" id="cliente-depoimento" name="depoimento" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-dark" onclick="inserirCliente()">Salvar Depoimento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container py-3">
+            <div>Fernando Sachet</div>
+            <div>© Natação & Performance — Todos os direitos reservados</div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script>
+        let adicionarDepoimentoModal;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalElement = document.getElementById('adicionarDepoimentoModal');
+            adicionarDepoimentoModal = new bootstrap.Modal(modalElement); 
+        });
+
+        async function inserirCliente() {
+            let nome = document.getElementById('cliente-nome').value;
+            let depoimento = document.getElementById('cliente-depoimento').value;
+            let imagem = document.getElementById('cliente-imagem').value;
+
+            if (!nome || !depoimento) { 
+                alert('Preencha os campos obrigatórios!');
+                return;
+            }
+
+            let url = `./back-php/inserir_clientes.php?nome=${encodeURIComponent(nome)}&depoimento=${encodeURIComponent(depoimento)}&imagem=${encodeURIComponent(imagem)}`;
+            
+            const response = await fetch(url);
+            const data = await response.json(); 
+
+            if (data.status === 'sucesso') {
+                alert('Depoimento adicionado com sucesso!');
+                document.getElementById('clienteForm').reset();
+                adicionarDepoimentoModal.hide(); 
+                listarClientes();
+            } else {
+                alert('Erro ao inserir depoimento: ' + (data.mensagem || 'Erro desconhecido.'));
+            }
+        }
+
+        async function listarClientes() {
+            let url = './back-php/listar_clientes.php';
+            let resposta = await fetch(url);
+            let dados = await resposta.json();
+            
+            let tagPai = document.getElementById('tabela-clientes');
+            let linhas = '';
+
+            if (dados && dados.length > 0) {
+                for (let item of dados) {
+                    linhas += `
+                        <div class="col-md-12">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-4 col-12 mb-3 mb-md-0 border-end">
+                                            <div class="depo-card-info">
+                                                <img src="${item.imagem}" alt="Foto" class="depo-img">
+                                                <div>
+                                                    <h5 class="mb-0 text-dark">${item.nome}</h5>
+                                                    <small class="text-muted">ID: ${item.id} | ${item.data_formatada}</small>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-8 col-12 d-flex justify-content-between align-items-start">
+                                            <p class="card-text mb-0 me-3">
+                                                "${item.depoimento.substring(0, 200) + (item.depoimento.length > 200 ? '...' : '')}"
+                                            </p>
+                                            <button type="button" 
+                                                    class="btn btn-danger btn-sm flex-shrink-0" 
+                                                    title="Excluir Depoimento"
+                                                    onclick="excluirCliente(${item.id})">
+                                                Excluir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            } else {
+                linhas = `
+                    <div class="col-12">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h4>Sem Depoimentos</h4>
+                            <p class="mb-0">Não foi encontrado nenhum depoimento registrado.</p>
+                        </div>
+                    </div>`;
+            }
+
+            tagPai.innerHTML = linhas;
+        } 
+        
+        async function excluirCliente(id) {
+            if (confirm('Atenção: Deseja realmente excluir este depoimento?')) {
+                let url = `./back-php/excluir_clientes.php?id=${id}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.status === 'sucesso') {
+                    alert('Depoimento excluído!');
+                    listarClientes();
+                } else {
+                    alert('Erro ao excluir depoimento: ' + (data.mensagem || 'Erro desconhecido.'));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
